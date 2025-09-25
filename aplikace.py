@@ -8,9 +8,8 @@ def menu():
     print("3 - registrovat zakaznika")
     print("4 - vypsat zakazniky")
     print("5 - pujcit vybaveni")
-    print("6 - vratit vybaveni")
-    print("7 - statistika")
-    print("8 - konec")
+    print("6 - statistika")
+    print("7 - konec")
 
 def pridat_vybaveni():
     nazev = input("nazev vybaveni: ")
@@ -40,7 +39,7 @@ def vypsat_vybaveni():
             stav = "Ano"
         else:
             stav = "ne"
-    print(f"{i + 1}.{v['nazev']} | {v['kategorie']} | {v['cena']} kc/den | dostupne {stav} | pujceno: {v['pujceno']}x")
+        print(f"{i + 1}.{v['nazev']} | {v['kategorie']} | {v['cena']} kc/den | dostupne {stav} | pujceno: {v['pujceno']}x")
 
 def registrovat_zakaznika():
     jmeno = input("jmeno: ")
@@ -59,7 +58,7 @@ def vypsat_zakazniky():
     print("seznam zakazniku")
     for i in range(len(zakaznici)):
         z = zakaznici[i]
-    print(f"{i + 1}. {z['jmeno']} {z['prijmeni']} | pujcene {len(z['pujcene'])}")
+        print(f"{i + 1}. {z['jmeno']} {z['prijmeni']} | pujcene {len(z['pujcene'])}")
 
 def pujcit_vybaveni():
     vypsat_zakazniky()
@@ -87,8 +86,14 @@ def pujcit_vybaveni():
     vybaveni[vyb_id]["dostupnost"] = False
     vybaveni[vyb_id]["pujceno"] += 1
     zakaznici[zak_id]["pujcene"].append(vyb_id)
-    print(f"Půjceno za {vybaveni[vyb_id]['cena']} kc/den.")
+    print(f"Pujceno za {vybaveni[vyb_id]['cena']} kc/den.")
 
+def statistika():
+    celkem = len(vybaveni)
+    dostupne = sum(1 for v in vybaveni if v["dostupnost"])
+    print(f"Celkem polozek: {celkem}")
+    print(f"Dostupnych: {dostupne}")
+    print(f"Zakazniku: {len(zakaznici)}")
 
 
 
@@ -108,7 +113,9 @@ while True:
         vypsat_zakazniky()
     elif volba == "5":
         pujcit_vybaveni()
-    elif volba == "8":
+    elif volba == "6":
+        statistika()
+    elif volba == "7":
         print("Konec programu.")
         break
     else:
